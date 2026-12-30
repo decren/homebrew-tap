@@ -2,7 +2,7 @@ class MeetnoteCommunity < Formula
   desc "Local meeting notes with Chinese transcription and optional Feishu integration"
   homepage "https://github.com/decren/MeetNoteCommunity"
   url "https://github.com/decren/MeetNoteCommunity.git",
-      revision: "e08d59af87d614a22a9cc339ab65adc07b36ff16"
+      revision: "afc6f0a251f91e43005b25f711c8b9c23a2945d8"
   version "0.7.2"
   license "MIT"
 
