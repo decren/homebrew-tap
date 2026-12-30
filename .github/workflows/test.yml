@@ -1,0 +1,23 @@
+name: Test source install
+on:
+  push:
+    branches: [main]
+    paths: ['Formula/**', '.github/workflows/test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install and verify
+        run: |
+          brew tap decren/tap
+          cmp Formula/meetnote-community.rb "$(brew --repo decren/tap)/Formula/meetnote-community.rb"
+          if brew help trust >/dev/null 2>&1; then brew trust --formula decren/tap/meetnote-community; fi
+          brew install --build-from-source --verbose decren/tap/meetnote-community
+          brew test decren/tap/meetnote-community
